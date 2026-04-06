@@ -1,4 +1,4 @@
-# MoodTracker App
+# MoodTracker App 
 
 MoodTracker is an Android application designed to help users track their daily moods and maintain emotional well-being. The app allows users to log moods, add notes, and monitor patterns over time.
 
@@ -22,11 +22,11 @@ MoodTracker is an Android application designed to help users track their daily m
 │   │       │   ├── Mood.java
 │   │       │   ├── MoodAdapter.java
 │   │       │   └── WelcomeActivity.java
-│   │       ├── res/
-│   │       │   ├── layout/
-│   │       │   ├── values/
-│   │       │   └── drawable/
-│   │       └── AndroidManifest.xml
+│       ├── res/
+│       │   ├── layout/
+│       │   ├── values/
+│       │   └── drawable/
+│       └── AndroidManifest.xml
 │   └── build.gradle.kts
 ├── build.gradle.kts
 ├── settings.gradle.kts
