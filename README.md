@@ -11,10 +11,6 @@ MoodTracker is an Android application designed to help users track their daily m
 
 ## Project Structure
 
-## Project Structure
-
-## Project Structure
-
 ```text
 .
 ├── app/
