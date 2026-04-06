@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/summary_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mood Summary"
+        android:textSize="24sp"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="#1E1E1E"
+        app:strokeWidth="0dp"
+        android:layout_marginBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/happyCountText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Happy: 0"
+                android:textColor="#E0E0E0"
+                android:textSize="16sp" />
+            <ProgressBar
+                android:id="@+id/happyProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:progressTint="#BB86FC"
+                android:progressBackgroundTint="#333333"
+                android:layout_marginBottom="24dp" />
+
+            <TextView
+                android:id="@+id/neutralCountText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Neutral: 0"
+                android:textColor="#E0E0E0"
+                android:textSize="16sp" />
+            <ProgressBar
+                android:id="@+id/neutralProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:progressTint="#03DAC5"
+                android:progressBackgroundTint="#333333"
+                android:layout_marginBottom="24dp" />
+
+            <TextView
+                android:id="@+id/sadCountText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sad: 0"
+                android:textColor="#E0E0E0"
+                android:textSize="16sp" />
+            <ProgressBar
+                android:id="@+id/sadProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:progressTint="#CF6679"
+                android:progressBackgroundTint="#333333" />
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/backBtn"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Back to Home"
+        app:backgroundTint="#333333"
+        android:textColor="#E0E0E0"
+        app:cornerRadius="16dp"
+        android:layout_marginTop="16dp" />
+
+</LinearLayout>
