@@ -2,7 +2,7 @@ package com.example.moodtrackerv1;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
+gimport android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
