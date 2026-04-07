@@ -6,12 +6,12 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
-import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import com.google.android.material.snackbar.Snackbar;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -37,38 +37,39 @@ public class MainActivity extends AppCompatActivity {
         dbHelper = new DatabaseHelper(this);
         moodGroup = findViewById(R.id.moodGroup);
         noteInput = findViewById(R.id.noteInput);
+
         Button saveBtn = findViewById(R.id.saveBtn);
         Button historyBtn = findViewById(R.id.historyBtn);
         Button summaryBtn = findViewById(R.id.summaryBtn);
 
+        // Subtle entry animation
+        findViewById(R.id.main).setAlpha(0f);
+        findViewById(R.id.main).animate().alpha(1f).setDuration(800);
+
         saveBtn.setOnClickListener(v -> {
             int selectedId = moodGroup.getCheckedRadioButtonId();
             if (selectedId == -1) {
-                Toast.makeText(this, "Please select a mood!", Toast.LENGTH_SHORT).show();
+                Snackbar.make(v, "How are you feeling?", Snackbar.LENGTH_SHORT).show();
                 return;
             }
 
             RadioButton selectedRadioButton = findViewById(selectedId);
             String mood = selectedRadioButton.getText().toString();
             String note = noteInput.getText().toString();
-            String date = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(new Date());
+            String date = new SimpleDateFormat("MMM dd, yyyy HH:mm", Locale.getDefault()).format(new Date());
 
             dbHelper.addMood(mood, note, date);
-            Toast.makeText(this, "Mood Saved!", Toast.LENGTH_SHORT).show();
             
-            // Clear inputs
+            Snackbar.make(v, "Mood logged. Take care!", Snackbar.LENGTH_SHORT)
+                    .setBackgroundTint(0xFFBB86FC)
+                    .setTextColor(0xFF000000)
+                    .show();
+            
             noteInput.setText("");
             moodGroup.clearCheck();
         });
 
-        historyBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, HistoryActivity.class);
-            startActivity(intent);
-        });
-
-        summaryBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, SummaryActivity.class);
-            startActivity(intent);
-        });
+        historyBtn.setOnClickListener(v -> startActivity(new Intent(this, HistoryActivity.class)));
+        summaryBtn.setOnClickListener(v -> startActivity(new Intent(this, SummaryActivity.class)));
     }
 }

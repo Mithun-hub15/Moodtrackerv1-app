@@ -27,7 +27,6 @@ public class HistoryActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_history);
 
-        // Apply window insets
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.history_root), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -73,14 +72,10 @@ public class HistoryActivity extends AppCompatActivity {
                     TextView dateText = convertView.findViewById(R.id.dateText);
                     TextView noteText = convertView.findViewById(R.id.noteText);
 
+                    // Simplified: Handled by XML styling now
                     moodText.setText(currentMood.getMood());
                     dateText.setText(currentMood.getDate());
                     noteText.setText(currentMood.getNote());
-                    
-                    // Style for dark mode
-                    moodText.setTextColor(0xFFBB86FC);
-                    dateText.setTextColor(0xFFA0A0A0);
-                    noteText.setTextColor(0xFFE0E0E0);
                 }
 
                 return convertView;
