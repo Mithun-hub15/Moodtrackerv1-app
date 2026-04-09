@@ -5,9 +5,13 @@ MoodTracker is an Android application designed to help users track their daily e
 ## Features
 
 ● Track daily moods with ease
-● Add notes or descriptions for each mood entry  
+
+● Add notes or descriptions for each mood entry 
+
 ● View mood history in a structured format 
+
 ● Local data storage for privacy
+
 ● Simple and user-friendly interface
 
 
